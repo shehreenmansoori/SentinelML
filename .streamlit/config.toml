@@ -1,0 +1,9 @@
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = false
+# XSRF protection disabled for local development only. Re-enable in production.
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
