@@ -94,37 +94,5 @@ Drift is injected gradually starting at batch 10 across five features.
 - Frontend: Streamlit and Plotly.
 - Dev Tools: pytest, tabulate, python-dotenv.
 
-## Architecture Diagram
 
-```text
-REFERENCE DATA (2000 rows)
-         |
-simulate_data.py -> 30 production batches (200 rows each)
-         |
-drift_detector.py
-  |-- KS test (scipy)     -> p-value per continuous feature
-  `-- PSI (from scratch) -> stability score per categorical feature
-         |               \
-   MLflow runs         evidently_reporter.py -> HTML reports
-         |
-  drift_log.json
-         |
-  llm_explainer.py -> OpenRouter API -> structured remediation plan
-         |
-  app/streamlit_app.py (Mission Control dashboard)
-```
 
-## Interview Questions Answered in Code
-
-1. Why KS test over PSI for continuous features?
-   See `src/drift_detector.py` for the module-level rationale.
-
-2. How is drift simulated realistically?
-   See `src/simulate_data.py` and `DRIFT_SCHEDULE`.
-
-3. What if the LLM hallucinates?
-   See `src/llm_explainer.py` for strict JSON parsing, retries, and fallback output.
-
-4. How would you deploy this as a live monitoring system?
-   Replace `simulate_data.py` with a database reader and schedule
-   `pipeline.run_pipeline(skip_simulation=True)`.
